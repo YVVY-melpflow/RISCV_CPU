@@ -5,13 +5,14 @@ module myCPU (
   output logic [31:0] o_instAddr
 );
 
-  logic [ 4:0] w_rs1;
-  logic [ 4:0] w_rd ;
-  logic [11:0] w_imm12;
+  logic [ 4:0] w_rs1    ;
+  logic [ 4:0] w_rd     ;
+  logic [ 2:0] w_funct3 ;
+  logic [11:0] w_imm12  ;
 
-  logic [31:0] w_imm32;
+  logic [31:0] w_imm32  ;
   logic [31:0] w_rs1Data;
-  logic [31:0] w_result;
+  logic [31:0] w_result ;
 
   ProgramCounter u_ProgramCounter (
     .i_clock    (i_clock   ),
@@ -23,6 +24,7 @@ module myCPU (
     .i_instData (i_instData),
     .o_rs1      (w_rs1     ),
     .o_rd       (w_rd      ),
+    .o_funct3   (w_funct3  ),
     .o_imm12    (w_imm12   )
   );
 
@@ -43,6 +45,7 @@ module myCPU (
   ALU u_ALU (
     .i_inA      (w_rs1Data ),
     .i_inB      (w_imm32   ),
+    .i_funct3   (w_funct3  ),
     .o_out      (w_result  )
   );
 endmodule
