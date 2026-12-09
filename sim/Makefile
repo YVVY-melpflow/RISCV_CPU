@@ -3,7 +3,7 @@ RTL       := $(shell cat $(RTL_LIST))
 TB        := ../testbench/myTestbench.sv ../memory/InstMem.sv
 
 CASE      := $(basename $(notdir $(wildcard ../test/*.s)))
-NOW_CASE  := ADDI_0
+NOW_CASE  := TEST_0
 IMEM_DATA := ../memory/InstMemData.txt
 
 .PHONY: sim clean
