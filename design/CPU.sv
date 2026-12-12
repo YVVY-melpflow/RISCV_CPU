@@ -9,6 +9,8 @@ module myCPU (
   logic [ 4:0] w_rd     ;
   logic [ 2:0] w_funct3 ;
   logic [11:0] w_imm12  ;
+  logic [ 4:0] w_shamt  ;
+  logic        w_aShift ;
 
   logic [31:0] w_imm32  ;
   logic [31:0] w_rs1Data;
@@ -25,7 +27,9 @@ module myCPU (
     .o_rs1      (w_rs1     ),
     .o_rd       (w_rd      ),
     .o_funct3   (w_funct3  ),
-    .o_imm12    (w_imm12   )
+    .o_imm12    (w_imm12   ),
+    .o_shamt    (w_shamt   ),
+    .o_aShift   (w_aShift  )
   );
 
   immExtender u_immExtender (
@@ -46,6 +50,8 @@ module myCPU (
     .i_inA      (w_rs1Data ),
     .i_inB      (w_imm32   ),
     .i_funct3   (w_funct3  ),
+    .i_shamt    (w_shamt   ),
+    .i_aShift   (w_aShift  ),
     .o_out      (w_result  )
   );
 endmodule
