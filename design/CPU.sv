@@ -5,16 +5,22 @@ module myCPU (
   output logic [31:0] o_instAddr
 );
 
-  logic [ 4:0] w_rs1    ;
-  logic [ 4:0] w_rd     ;
-  logic [ 2:0] w_funct3 ;
-  logic [11:0] w_imm12  ;
-  logic [ 4:0] w_shamt  ;
-  logic        w_aShift ;
+  // Decoder
+  logic [ 4:0] w_rs1     ;
+  logic [ 4:0] w_rd      ;
+  logic [11:0] w_imm12   ;
+  logic [ 4:0] w_shamt   ;
+  logic        w_selShamt;
+  logic [ 2:0] w_funct3  ;
+  logic        w_aShift  ;
 
-  logic [31:0] w_imm32  ;
-  logic [31:0] w_rs1Data;
-  logic [31:0] w_result ;
+  // immExtender / ALUMux
+  logic [31:0] w_imm32   ;
+  logic [31:0] w_ALUinB  ;
+
+  // Register / ALU
+  logic [31:0] w_rs1Data ;
+  logic [31:0] w_result  ;
 
   ProgramCounter u_ProgramCounter (
     .i_clock    (i_clock   ),
@@ -26,15 +32,11 @@ module myCPU (
     .i_instData (i_instData),
     .o_rs1      (w_rs1     ),
     .o_rd       (w_rd      ),
-    .o_funct3   (w_funct3  ),
     .o_imm12    (w_imm12   ),
     .o_shamt    (w_shamt   ),
+    .o_selShamt (w_selShamt),
+    .o_funct3   (w_funct3  ),
     .o_aShift   (w_aShift  )
-  );
-
-  immExtender u_immExtender (
-    .i_imm12    (w_imm12   ),
-    .o_imm32    (w_imm32   )
   );
 
   registerFile u_registerFile (
@@ -46,11 +48,22 @@ module myCPU (
     .o_rs1Data  (w_rs1Data )
   );
 
+  immExtender u_immExtender (
+    .i_imm12    (w_imm12   ),
+    .o_imm32    (w_imm32   )
+  );
+
+  ALUMux u_ALUMux (
+    .i_sel      (w_selShamt),
+    .i_imm32    (w_imm32   ),
+    .i_shamt    (w_shamt   ),
+    .o_out      (w_ALUinB  )
+  );
+
   ALU u_ALU (
     .i_inA      (w_rs1Data ),
-    .i_inB      (w_imm32   ),
+    .i_inB      (w_ALUinB  ),
     .i_funct3   (w_funct3  ),
-    .i_shamt    (w_shamt   ),
     .i_aShift   (w_aShift  ),
     .o_out      (w_result  )
   );
