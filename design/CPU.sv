@@ -14,7 +14,7 @@ module myCPU (
   logic        w_selShamt;
   logic        w_selrs2  ;
   logic [ 2:0] w_funct3  ;
-  logic        w_aShift  ;
+  logic        w_srasub  ;
 
   // immExtender / ALUMux
   logic [31:0] w_imm32   ;
@@ -41,7 +41,7 @@ module myCPU (
     .o_selrs2   (w_selrs2  ),
     .o_selShamt (w_selShamt),
     .o_funct3   (w_funct3  ),
-    .o_aShift   (w_aShift  )
+    .o_srasub   (w_srasub  )
   );
 
   registerFile u_registerFile (
@@ -73,7 +73,7 @@ module myCPU (
     .i_inA      (w_rs1Data ),
     .i_inB      (w_ALUinB  ),
     .i_funct3   (w_funct3  ),
-    .i_aShift   (w_aShift  ),
+    .i_srasub   (w_srasub  ),
     .o_out      (w_result  )
   );
 endmodule

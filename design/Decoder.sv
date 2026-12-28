@@ -12,7 +12,7 @@ module decoder (
   output logic        o_selShamt,
   // Selector for ALU
   output logic [ 2:0] o_funct3  ,
-  output logic        o_aShift
+  output logic        o_srasub
 );
 
   // Register index
@@ -27,6 +27,6 @@ module decoder (
   assign o_selShamt = (o_funct3[1:0] == 2'b01);
   // Selector for ALU
   assign o_funct3 = i_instData[14:12];
-  assign o_aShift = i_instData[30];
+  assign o_srasub = i_instData[30] & (o_selShamt | o_selrs2); // SRA/SRAI/SUB
 
 endmodule
