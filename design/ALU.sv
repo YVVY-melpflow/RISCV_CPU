@@ -8,15 +8,15 @@ module ALU (
 
   always_comb begin
     casez ({i_funct3, i_aShift})
-      4'b000?  : o_out = i_inA + i_inB; // ADDI
-      4'b001?  : o_out = i_inA << i_inB; // SLLI
-      4'b010?  : o_out = (  $signed(i_inA) <   $signed(i_inB)) ? 32'h1 : 32'h0; // SLTI
-      4'b011?  : o_out = ($unsigned(i_inA) < $unsigned(i_inB)) ? 32'h1 : 32'h0; // SLTIU
-      4'b100?  : o_out = i_inA ^ i_inB; // XORI
-      4'b1010  : o_out = i_inA >> i_inB; // SRLI
-      4'b1011  : o_out = $signed(i_inA) >>> i_inB; // SRAI
-      4'b110?  : o_out = i_inA | i_inB; // ORI
-      4'b111?  : o_out = i_inA & i_inB; // ANDI
+      4'b000?  : o_out = i_inA + i_inB; // ADD
+      4'b001?  : o_out = i_inA << i_inB; // SLL
+      4'b010?  : o_out = (  $signed(i_inA) <   $signed(i_inB)) ? 32'h1 : 32'h0; // SLT
+      4'b011?  : o_out = ($unsigned(i_inA) < $unsigned(i_inB)) ? 32'h1 : 32'h0; // SLTU
+      4'b100?  : o_out = i_inA ^ i_inB; // XOR
+      4'b1010  : o_out = i_inA >> i_inB; // SRL
+      4'b1011  : o_out = $signed(i_inA) >>> i_inB; // SRA
+      4'b110?  : o_out = i_inA | i_inB; // OR
+      4'b111?  : o_out = i_inA & i_inB; // AND
       default : o_out = 'x; // 到達しないはずの条件
     endcase
   end
