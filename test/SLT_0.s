@@ -1,0 +1,9 @@
+# SLT テスト + x0 へのライトとリード
+addi x1, x0,  27 # x1 =  27
+addi x2, x0, -28 # x2 = -28
+addi x3, x0,  15 # x3 =  15
+slt  x4, x2,  x1 # x4 =   1
+slt  x5, x1,  x2 # x5 =   0
+slt  x0, x3,  x1 # x0 =   1 (not written)
+slt  x6, x0,  x4 # x6 =   1
+add  x0, x0,  x0 # x0 =   0
