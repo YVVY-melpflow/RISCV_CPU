@@ -1,4 +1,6 @@
-module decoder (
+module decoder
+  import CPUPackage::*;
+(
   input  logic [31:0] i_instData,
   // Register index
   output logic [ 4:0] o_rs1     ,
@@ -11,9 +13,10 @@ module decoder (
   output logic        o_selrs2  ,
   output logic        o_selShamt,
   // Selector for ALU
-  output logic [ 2:0] o_funct3  ,
-  output logic        o_srasub
+  output alu_ctrl_e   o_aluCtrl
 );
+  logic [2:0] w_funct3;
+  assign w_funct3 = i_instData[14:12];
 
   // Register index
   assign o_rs1    = i_instData[19:15];
@@ -24,9 +27,33 @@ module decoder (
   assign o_shamt  = i_instData[24:20];
   // Selector for mux
   assign o_selrs2   = i_instData[5];
-  assign o_selShamt = (o_funct3[1:0] == 2'b01);
-  // Selector for ALU
-  assign o_funct3 = i_instData[14:12];
-  assign o_srasub = i_instData[30] & (o_selShamt | o_selrs2); // SRA/SRAI/SUB
+  assign o_selShamt = (w_funct3[1:0] == 2'b01);
+
+  // ALU Ctrl
+  always @(i_instData or w_funct3) begin
+    if (i_instData[6:0] == 7'b0010011) begin
+      case (w_funct3)
+        3'b000 : o_aluCtrl = E_ALU_ADD ;
+        3'b001 : o_aluCtrl = E_ALU_SLL ;
+        3'b010 : o_aluCtrl = E_ALU_SLT ;
+        3'b011 : o_aluCtrl = E_ALU_SLTU;
+        3'b100 : o_aluCtrl = E_ALU_XOR ;
+        3'b101 : o_aluCtrl = alu_ctrl_e'((i_instData[30] == 1'b1) ? E_ALU_SRA : E_ALU_SRL);
+        3'b110 : o_aluCtrl = E_ALU_OR  ;
+        3'b111 : o_aluCtrl = E_ALU_AND ;
+      endcase
+    end else if (i_instData[6:0] == 7'b0110011) begin
+      case (w_funct3)
+        3'b000 : o_aluCtrl = alu_ctrl_e'(i_instData[30] ? E_ALU_SUB : E_ALU_ADD);
+        3'b001 : o_aluCtrl = E_ALU_SLL ;
+        3'b010 : o_aluCtrl = E_ALU_SLT ;
+        3'b011 : o_aluCtrl = E_ALU_SLTU;
+        3'b100 : o_aluCtrl = E_ALU_XOR ;
+        3'b101 : o_aluCtrl = alu_ctrl_e'(i_instData[30] ? E_ALU_SRA : E_ALU_SRL);
+        3'b110 : o_aluCtrl = E_ALU_OR  ;
+        3'b111 : o_aluCtrl = E_ALU_AND ;
+      endcase
+    end
+  end
 
 endmodule

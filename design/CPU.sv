@@ -1,4 +1,6 @@
-module myCPU (
+module myCPU
+  import CPUPackage::*;
+(
   input  logic        i_clock   ,
   input  logic        i_resetn  ,
   input  logic [31:0] i_instData,
@@ -13,8 +15,7 @@ module myCPU (
   logic [ 4:0] w_shamt   ;
   logic        w_selShamt;
   logic        w_selrs2  ;
-  logic [ 2:0] w_funct3  ;
-  logic        w_srasub  ;
+  alu_ctrl_e   w_aluCtrl ;
 
   // immExtender / ALUMux
   logic [31:0] w_imm32   ;
@@ -40,8 +41,7 @@ module myCPU (
     .o_shamt    (w_shamt   ),
     .o_selrs2   (w_selrs2  ),
     .o_selShamt (w_selShamt),
-    .o_funct3   (w_funct3  ),
-    .o_srasub   (w_srasub  )
+    .o_aluCtrl  (w_aluCtrl )
   );
 
   registerFile u_registerFile (
@@ -72,8 +72,7 @@ module myCPU (
   ALU u_ALU (
     .i_inA      (w_rs1Data ),
     .i_inB      (w_ALUinB  ),
-    .i_funct3   (w_funct3  ),
-    .i_srasub   (w_srasub  ),
+    .i_aluCtrl  (w_aluCtrl ),
     .o_out      (w_result  )
   );
 endmodule
