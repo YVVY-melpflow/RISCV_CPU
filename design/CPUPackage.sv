@@ -1,4 +1,9 @@
 package CPUPackage;
+  typedef enum logic [6:0] {
+    E_OPC_OPIMM = 7'b0010011,
+    E_OPC_OP    = 7'b0110011
+  } opcode_e;
+
   typedef enum logic [3:0] {
     E_ALU_ADD ,
     E_ALU_SUB ,

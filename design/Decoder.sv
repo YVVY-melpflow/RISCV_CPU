@@ -31,7 +31,7 @@ module decoder
 
   // ALU Ctrl
   always @(i_instData or w_funct3) begin
-    if (i_instData[6:0] == 7'b0010011) begin
+    if (i_instData[6:0] == E_OPC_OPIMM) begin
       case (w_funct3)
         3'b000 : o_aluCtrl = E_ALU_ADD ;
         3'b001 : o_aluCtrl = E_ALU_SLL ;
@@ -42,7 +42,7 @@ module decoder
         3'b110 : o_aluCtrl = E_ALU_OR  ;
         3'b111 : o_aluCtrl = E_ALU_AND ;
       endcase
-    end else if (i_instData[6:0] == 7'b0110011) begin
+    end else if (i_instData[6:0] == E_OPC_OP) begin
       case (w_funct3)
         3'b000 : o_aluCtrl = alu_ctrl_e'(i_instData[30] ? E_ALU_SUB : E_ALU_ADD);
         3'b001 : o_aluCtrl = E_ALU_SLL ;
