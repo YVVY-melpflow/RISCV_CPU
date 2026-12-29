@@ -13,8 +13,7 @@ module myCPU
   logic [ 4:0] w_rd      ;
   logic [11:0] w_imm12   ;
   logic [ 4:0] w_shamt   ;
-  logic        w_selShamt;
-  logic        w_selrs2  ;
+  alumux_sel_e w_muxSel  ;
   alu_ctrl_e   w_aluCtrl ;
 
   // immExtender / ALUMux
@@ -39,8 +38,7 @@ module myCPU
     .o_rd       (w_rd      ),
     .o_imm12    (w_imm12   ),
     .o_shamt    (w_shamt   ),
-    .o_selrs2   (w_selrs2  ),
-    .o_selShamt (w_selShamt),
+    .o_muxSel   (w_muxSel  ),
     .o_aluCtrl  (w_aluCtrl )
   );
 
@@ -61,8 +59,7 @@ module myCPU
   );
 
   ALUMux u_ALUMux (
-    .i_selrs2   (w_selrs2  ),
-    .i_selShamt (w_selShamt),
+    .i_muxSel   (w_muxSel  ),
     .i_rs2Data  (w_rs2Data ),
     .i_shamt    (w_shamt   ),
     .i_imm32    (w_imm32   ),

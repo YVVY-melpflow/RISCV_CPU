@@ -10,8 +10,7 @@ module decoder
   output logic [11:0] o_imm12   ,
   output logic [ 4:0] o_shamt   ,
   // Selector for mux
-  output logic        o_selrs2  ,
-  output logic        o_selShamt,
+  output alumux_sel_e o_muxSel  ,
   // Selector for ALU
   output alu_ctrl_e   o_aluCtrl
 );
@@ -25,9 +24,17 @@ module decoder
   // Data
   assign o_imm12  = i_instData[31:20];
   assign o_shamt  = i_instData[24:20];
+
   // Selector for mux
-  assign o_selrs2   = i_instData[5];
-  assign o_selShamt = (w_funct3[1:0] == 2'b01);
+  always @(i_instData or w_funct3) begin
+    if (i_instData[6:0] == E_OPC_OPIMM && w_funct3[1:0] == 2'b01) begin
+      o_muxSel = E_ALUMUX_SHAMT;
+    end else if (i_instData[6:0] == E_OPC_OPIMM) begin
+      o_muxSel = E_ALUMUX_IMM;
+    end else if (i_instData[6:0] == E_OPC_OP   ) begin
+      o_muxSel = E_ALUMUX_RS2;
+    end
+  end
 
   // ALU Ctrl
   always @(i_instData or w_funct3) begin

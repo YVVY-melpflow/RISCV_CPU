@@ -4,6 +4,12 @@ package CPUPackage;
     E_OPC_OP    = 7'b0110011
   } opcode_e;
 
+  typedef enum logic [1:0] {
+    E_ALUMUX_RS2  ,
+    E_ALUMUX_SHAMT,
+    E_ALUMUX_IMM
+  } alumux_sel_e;
+
   typedef enum logic [3:0] {
     E_ALU_ADD ,
     E_ALU_SUB ,
