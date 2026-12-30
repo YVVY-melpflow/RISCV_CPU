@@ -6,3 +6,4 @@
 ../design/ALUMux.sv
 ../design/RegisterFile.sv
 ../design/ALU.sv
+../design/ResultMux.sv
